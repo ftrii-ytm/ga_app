@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\User;
+use Illuminate\Http\Request;
+
+class UserController extends Controller
+{
+    public function approve($id)
+    {
+        $user = User::findOrFail($id);
+        $user->status = 'approve';
+        $user->save();
+
+        return redirect()->back()->with('success', 'User berhasil di-approve.');
+    }
+
+    public function reject($id)
+    {
+        $user = User::findOrFail($id);
+        $user->status = 'reject';
+        $user->save();
+
+        return redirect()->back()->with('success', 'User berhasil di-reject.');
+    }
+}
